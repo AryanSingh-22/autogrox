@@ -1,0 +1,12 @@
+{
+  "name": "autogrox-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix autogrox-website",
+    "build": "npm run build --prefix autogrox-website",
+    "start": "npm run start --prefix autogrox-website",
+    "test": "npm run test --prefix autogrox-website",
+    "db:push": "npm run db:push --prefix autogrox-website"
+  }
+}
