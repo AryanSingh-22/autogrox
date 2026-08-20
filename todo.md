@@ -1,0 +1,39 @@
+# AutoGroX Database Upgrade
+
+- [x] Upgrade the static project to a full-stack database-enabled project.
+- [x] Define a persistent enquiry data model for the contact form.
+- [x] Add a backend endpoint that validates and stores enquiries.
+- [x] Connect the frontend form to the persistence endpoint.
+- [x] Add clear loading, success, and error states.
+- [x] Run type checks and build validation.
+- [x] Document database setup, stored fields, and remaining placeholders.
+- [x] Fix the preview crash caused by the stale useAuth reference in Home.tsx after the full-stack scaffold merge.
+- [x] Replace the AutoGroX phone and email placeholders with the founder-supplied contact details.
+- [x] Verify phone and email links and visible contact copy after the update.
+- [x] Read and apply the correction PDF requirements to the AutoGroX website.
+- [x] Replace provisional text/icon branding with the supplied AutoGroX wordmark and favicon assets.
+- [x] Apply the supplied brand colours and dark/light logo treatments consistently.
+- [x] Update the website content, layout, and launch-readiness corrections from the brief.
+- [x] Verify supplied logo rendering and corrected layout on desktop and mobile.
+- [x] Not applicable by user request: do not implement or deploy the correction brief’s Apps Script + Google Sheets enquiry flow.
+- [x] Align the site theme tokens and surfaces consistently with the supplied palette: #2563EB, #111827, #051020, and #FFFFFF.
+- [x] Website-only launch cleanup completed; external lead flow intentionally excluded by user request.
+- [x] Keep the correction work website-only; do not deploy or connect Apps Script, Google Sheets, or any external lead backend.
+- [x] Replace remaining hardcoded legacy colors in Home.tsx and index.css with supplied AutoGroX palette tokens.
+- [x] Run final visual QA for header, hero, cards, form, audit section, footer, focus states, and button states.
+- [x] Complete website-only launch cleanup with honest form behavior; do not show submission success unless a real endpoint is configured.
+- [x] Replace remaining legacy hardcoded colors in index.css with approved palette variables or tokens.
+- [x] Perform and document final desktop/mobile QA including focus, hover, active, validation, error, success, header, footer, and logo states.
+- [x] Replace remaining hardcoded color literals in index.css with shared AutoGroX tokens and approved palette values.
+- [x] Perform explicit interactive QA for focus-visible, CTA navigation, unconfigured form behavior, and mobile presentation; configured success is intentionally unavailable without an endpoint.
+- [x] Document that real submission success cannot be tested until a real endpoint is configured.
+- [x] Replace the remaining hardcoded color literals in index.css rule bodies with semantic CSS tokens where intended, then re-run a color audit.
+- [x] Document the unconfigured form path honestly; no browser submission was completed because no endpoint is configured and no real lead data should be sent.
+- [x] Perform a documented interactive QA pass for keyboard focus-visible, CTA navigation, form fields, and final desktop/mobile presentation after the final CSS cleanup.
+- [x] Run a fresh `pnpm build` after the final enquiry persistence and form changes.
+- [x] Replace the pending phone label with the approved business number 9099691999.
+- [x] Verify the phone display and clickable phone reference on desktop and mobile.
+- [x] Explicitly verify the rendered phone number and `tel:9099691999` link in the browser on desktop and mobile, then document the result.
+- [x] Inspect the contact section in a mobile-width responsive preview and confirm 9099691999 plus the shared `tel:9099691999` href, then document the result.
+- [x] Update the public phone number to 9780364767.
+- [x] Lowercase the public email address to autogroxai@gmail.com and verify the mailto link.
