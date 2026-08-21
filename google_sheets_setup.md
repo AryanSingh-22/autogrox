@@ -19,10 +19,13 @@ To save your website's audit requests and contact enquiries directly to a Google
    - Column I: `status`
    - Column J: `notes`
 
+5. **(Recommended)** Select Row 1, click **View** > **Freeze** > **1 row** to keep headers visible when scrolling.
+6. **(Recommended)** Select Row 1 and make the text **Bold** (Ctrl+B / Cmd+B) to distinguish it from the data.
+
 ## Step 2: Add the Apps Script Code
 
 1. In your Google Sheet menu, click **Extensions** > **Apps Script**.
-2. Delete any default code in the editor and paste the following script:
+2. Delete any default code in the editor and paste the following script. *(Note: You can uncomment the MailApp code block if you want to receive an email notification for every new lead!)*
 
 ```javascript
 function doPost(e) {
@@ -57,6 +60,21 @@ function doPost(e) {
       "" // notes
     ]);
     
+    // OPTIONAL: Send an email notification for the new lead
+    // Uncomment the lines below and change "your-email@example.com" to your actual email address
+    /*
+    MailApp.sendEmail({
+      to: "your-email@example.com",
+      subject: "New Lead from AutoGroX Website",
+      htmlBody: `<h3>New Lead Received</h3>
+                 <p><strong>Name:</strong> ${data.fullName || "N/A"}</p>
+                 <p><strong>Phone:</strong> ${data.phone || "N/A"}</p>
+                 <p><strong>Email:</strong> ${data.email || "N/A"}</p>
+                 <p><strong>Company:</strong> ${data.company || "N/A"}</p>
+                 <p><strong>Lead ID:</strong> ${leadId}</p>`
+    });
+    */
+
     return ContentService.createTextOutput(JSON.stringify({
       success: true,
       leadId: leadId
