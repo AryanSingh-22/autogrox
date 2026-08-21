@@ -1,4 +1,3 @@
-import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
@@ -160,7 +159,7 @@ export default defineConfig(({ mode }) => {
     vitePluginManusDebugCollector(),
     {
       name: "html-env-replacement",
-      transformIndexHtml(html) {
+      transformIndexHtml(html: string) {
         const endpoint = env.VITE_ANALYTICS_ENDPOINT || process.env.VITE_ANALYTICS_ENDPOINT || "https://manus-analytics.com";
         const websiteId = env.VITE_ANALYTICS_WEBSITE_ID || process.env.VITE_ANALYTICS_WEBSITE_ID || "b8ec5184-69b4-441b-abd6-9c73222c4d6c";
         return html
