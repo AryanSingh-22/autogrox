@@ -60,8 +60,6 @@ h1 em { color: var(--signal); font-style: normal; }
 .section-intro p { max-width: 280px; margin: 0; color: var(--muted); }
 .help-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .help-card { min-height: 218px; padding: 28px; border: 1px solid var(--border); border-radius: 14px; background: var(--primary-foreground); position: relative; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
-.help-card:nth-child(odd) { }
-.help-card:nth-child(even) { }
 .help-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px var(--shadow-ink-sm); }
 .card-top { display: flex; justify-content: space-between; color: var(--signal); }
 .card-top span { font: 700 20px/1 'Manrope', sans-serif; letter-spacing: .04em; }
