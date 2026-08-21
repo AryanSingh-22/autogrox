@@ -8,12 +8,18 @@ vi.mock("./db", () => ({
   createEnquiry: createEnquiryMock,
 }));
 
+import { ENV } from "./_core/env";
 import { appRouter } from "./routers";
 
 describe("enquiries.create", () => {
   beforeEach(() => {
     createEnquiryMock.mockReset();
     createEnquiryMock.mockResolvedValue(undefined);
+    ENV.googleSheetsWebhookUrl = "https://example.com/webhook";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => JSON.stringify({ success: true }),
+    }));
   });
 
   it("validates and persists a complete website enquiry", async () => {
