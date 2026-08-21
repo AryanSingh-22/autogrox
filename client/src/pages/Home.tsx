@@ -78,10 +78,7 @@ export default function Home() {
       // Submit directly to Google Sheets via the Apps Script Web App URL.
       // This works on both local dev and Vercel production since the browser
       // makes the request directly — no backend server needed.
-      const webhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
-      if (!webhookUrl) {
-        throw new Error("Webhook URL not configured");
-      }
+      const webhookUrl = "https://script.google.com/macros/s/AKfycbzxl5UueYZppqhOl0M-_HKAwSjld2Avu93CnHr5h3SgP4S5BrCGwN_DZcSBXAH6232aiA/exec";
 
       const params = new URLSearchParams();
       params.append("name", String(data.get("name") || "").trim());
