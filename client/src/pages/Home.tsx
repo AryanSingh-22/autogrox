@@ -202,7 +202,7 @@ export default function Home() {
                 <label className="sr-only">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <p className="consent">By submitting, you agree to be contacted by AutoGroX regarding your enquiry.</p>
-                <button type="submit" className="button button-primary form-submit" disabled={createEnquiry.isPending}>{createEnquiry.isPending ? "Sending…" : "Request free audit"} <Send size={16} /></button>
+                <button type="submit" className="button button-primary form-submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Request free audit"} <Send size={16} /></button>
               </form>}
             </div>
           </div>
