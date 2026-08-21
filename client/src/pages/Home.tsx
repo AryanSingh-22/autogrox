@@ -16,7 +16,6 @@ import {
   X,
 } from "lucide-react";
 import { contactHref, emailHref, isPlaceholder, siteConfig } from "@/lib/siteConfig";
-import { trpc } from "@/lib/trpc";
 
 const helpItems = [
   {
@@ -55,7 +54,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
-  const createEnquiry = trpc.enquiries.create.useMutation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
   const mailLink = emailHref(siteConfig.email);
@@ -74,19 +73,40 @@ export default function Home() {
       setFormError("Please complete the required fields so we can understand your enquiry.");
       return;
     }
+    setIsSubmitting(true);
     try {
-      await createEnquiry.mutateAsync({
-        fullName: String(data.get("name") || "").trim(),
-        phone: String(data.get("phone") || "").trim(),
-        email: String(data.get("email") || "").trim(),
-        company: String(data.get("company") || "").trim() || undefined,
-        improvement: String(data.get("improvement") || "").trim(),
-        enquiryType: "digital-readiness-audit",
+      // Submit directly to Google Sheets via the Apps Script Web App URL.
+      // This works on both local dev and Vercel production since the browser
+      // makes the request directly — no backend server needed.
+      const webhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+      if (!webhookUrl) {
+        throw new Error("Webhook URL not configured");
+      }
+
+      const params = new URLSearchParams();
+      params.append("name", String(data.get("name") || "").trim());
+      params.append("phone", String(data.get("phone") || "").trim());
+      params.append("email", String(data.get("email") || "").trim());
+      params.append("company", String(data.get("company") || "").trim());
+      params.append("improvement", String(data.get("improvement") || "").trim());
+      params.append("enquiryType", "digital-readiness-audit");
+      params.append("source", "website");
+
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
       });
+
+      // Google Apps Script redirects return opaque responses with mode: "no-cors",
+      // so we treat any non-error response as success.
       setSubmitted(true);
       form.reset();
     } catch {
       setFormError("We could not save your enquiry just now. Please email us directly and we will help from there.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
